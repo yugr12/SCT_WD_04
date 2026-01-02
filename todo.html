@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster - Dark Mode To-Do</title>
+    <link rel="stylesheet" href="todo.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <span>✓</span> TaskMaster
+        </div>
+        <div class="lists-container" id="lists-container">
+            <!-- Lists will be injected here -->
+        </div>
+        <form class="new-list-form" id="new-list-form">
+            <input type="text" id="new-list-input" placeholder="+ New List" class="input-main" style="border-bottom: 1px solid #444; padding: 5px;">
+        </form>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <button class="menu-toggle" id="menu-toggle">☰</button>
+                <div class="list-title-section">
+                    <h1 id="current-list-title">My Tasks</h1>
+                    <div class="date-display" id="current-date">Thinking...</div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Task Section -->
+        <div class="task-input-container">
+            <form class="input-group" id="task-form">
+                <input type="text" id="task-input" class="input-main" placeholder="What needs to be done?" required>
+                <input type="datetime-local" id="task-date" class="input-date">
+                <select id="task-priority" class="input-select">
+                    <option value="low">Low Priority</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High Priority</option>
+                </select>
+                <button type="submit" class="add-btn" id="add-btn">Add Task</button>
+                <button type="button" class="add-btn hidden" id="cancel-edit-btn" style="background-color: #444; color: white;">Cancel</button>
+            </form>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div style="padding: 0 30px;">
+            <div class="filter-tabs">
+                <div class="filter-tab active" data-filter="all">All</div>
+                <div class="filter-tab" data-filter="active">Active</div>
+                <div class="filter-tab" data-filter="completed">Completed</div>
+            </div>
+        </div>
+
+        <!-- Task List -->
+        <div class="tasks-container" id="tasks-container">
+            <!-- Tasks will be injected here -->
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="delete-modal">
+        <div class="modal-content">
+            <h3>Delete List?</h3>
+            <p style="margin-top: 10px; color: var(--text-secondary);">This will delete the list and all its tasks. Cannot be undone.</p>
+            <div class="modal-buttons">
+                <button class="btn-secondary" id="cancel-delete">Cancel</button>
+                <button class="btn-danger" id="confirm-delete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="todo.js"></script>
+</body>
+</html>
